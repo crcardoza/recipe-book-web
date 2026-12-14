@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal recipe organizer with favorites, search, and portable backups.">
+  <title>Gather · Your recipe book</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#recipe-list">Skip to recipes</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Gather home"><span class="brand-mark" aria-hidden="true">g.</span>gather<span class="brand-dot">.</span></a>
+    <span class="header-note">GOOD FOOD, KEPT CLOSE.</span>
+    <a class="source-link" href="https://github.com/crcardoza/recipe-book-web" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> YOUR PERSONAL KITCHEN COMPANION</p>
+        <h1 id="hero-title">A little inspiration.<br>A lot of <em>good food.</em></h1>
+        <p class="hero-description">Save the recipes you love. Find your next favorite.<br>A small place for everything worth making again.</p>
+        <button id="add-recipe" class="button primary" type="button"><span aria-hidden="true">＋</span> Add a recipe</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-note">made to be shared</span>
+        <div class="plate"><div class="salad"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><span></span><span></span></div></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✧</span>
+        <div class="art-tag"><span>100%</span> your kind of cooking</div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <div><p class="eyebrow">COLLECT. COOK. REPEAT.</p><h2 id="collection-title">Your recipe collection <span id="recipe-count" class="count">0</span></h2></div>
+        <div class="backup-actions"><button id="export-book" class="text-button" type="button">Export backup ↓</button><button id="import-trigger" class="text-button" type="button">Import backup ↑</button><input id="import-book" type="file" accept="application/json,.json" hidden><button id="restore-demo" class="text-button muted" type="button">Restore demo</button></div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-field"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">Search recipe names or ingredients</label><input id="search" type="search" placeholder="Search recipes or ingredients…" maxlength="200"></div>
+        <label class="sr-only" for="category-filter">Filter category</label><select id="category-filter"><option value="">All categories</option></select>
+        <button id="favorites-filter" class="favorite-filter" type="button" aria-pressed="false">♡ Favorites</button>
+      </div>
+      <div class="book-layout">
+        <div>
+          <p id="results-summary" class="results-summary" aria-live="polite"></p>
+          <div id="recipe-list" class="recipe-grid" tabindex="-1"></div>
+          <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌁</span><h3>Something delicious starts here.</h3><p id="empty-message">Add your first recipe or try another search.</p><button id="clear-filters" class="button secondary" type="button">Clear filters</button></div>
+        </div>
+        <aside id="recipe-detail" class="recipe-detail" aria-label="Selected recipe"></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer"><p>Made for the recipes you come back to.</p><span>Saved in this browser · Export a backup to keep a copy.</span></footer>
+
+  <dialog id="recipe-dialog" aria-labelledby="editor-title">
+    <form id="recipe-form">
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="editor-title">Add a recipe</h2></div><button id="close-editor" class="icon-button" type="button" aria-label="Close recipe editor">×</button></div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <label for="recipe-title">Recipe name</label><input id="recipe-title" name="title" maxlength="120" required placeholder="Something worth making again">
+      <div class="form-row"><div><label for="recipe-category">Category</label><select id="recipe-category" name="category" required></select></div><div><label for="recipe-minutes">Minutes</label><input id="recipe-minutes" name="minutes" type="number" min="1" max="1440" step="1" value="20" required></div><div><label for="recipe-servings">Servings</label><input id="recipe-servings" name="servings" type="number" min="1" max="100" step="1" value="2" required></div></div>
+      <label for="recipe-ingredients">Ingredients <span>One ingredient per line</span></label><textarea id="recipe-ingredients" name="ingredients" rows="4" maxlength="50100" required placeholder="200 g pasta&#10;1 lemon&#10;2 tbsp olive oil"></textarea>
+      <label for="recipe-steps">Method <span>One step per line</span></label><textarea id="recipe-steps" name="steps" rows="4" maxlength="200100" required placeholder="Bring a pot of water to a boil.&#10;Cook the pasta until tender."></textarea>
+      <div class="dialog-actions"><button id="cancel-editor" class="button secondary" type="button">Cancel</button><button class="button primary" type="submit">Save recipe</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
