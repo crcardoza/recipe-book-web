@@ -1,6 +1,10 @@
 # Gather · Recipe Book
 
-A responsive recipe organizer built with HTML, CSS, and JavaScript. Create a small personal collection, find recipes by ingredient, and keep portable backups.
+**[Try Gather live ↗](https://recipes.carlosrcardoza.uk/)** · [View portfolio](https://carlosrcardoza.uk/)
+
+Organize recipes, search ingredients and export your collection with HTML, CSS and JavaScript.
+
+Search for **basil**, select the heart on **Roasted tomato pasta**, then clear the search and select **Favorites**. Your changes stay in this browser.
 
 ## Features
 
