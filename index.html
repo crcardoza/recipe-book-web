@@ -7,6 +7,7 @@
   <title>Gather · Your recipe book</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="src/language.js"></script>
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
@@ -15,7 +16,7 @@
     <a class="brand" href="/" aria-label="Gather home"><span class="brand-mark" aria-hidden="true">g.</span>gather<span class="brand-dot">.</span></a>
     <span class="header-note">GOOD FOOD, KEPT CLOSE.</span>
     <a class="source-link" href="https://github.com/crcardoza/recipe-book-web" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
-  </header>
+  <button type="button" class="lang-toggle" lang="es"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button></header>
 
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-title">
@@ -60,7 +61,7 @@
 
   <dialog id="recipe-dialog" aria-labelledby="editor-title">
     <form id="recipe-form">
-      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="editor-title">Add a recipe</h2></div><button id="close-editor" class="icon-button" type="button" aria-label="Close recipe editor">×</button></div>
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="editor-title">Add a recipe</h2></div><button type="button" class="lang-toggle" lang="es"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button><button id="close-editor" class="icon-button" type="button" aria-label="Close recipe editor">×</button></div>
       <p id="form-error" class="form-error" role="alert" hidden></p>
       <label for="recipe-title">Recipe name</label><input id="recipe-title" name="title" maxlength="120" required placeholder="Something worth making again">
       <div class="form-row"><div><label for="recipe-category">Category</label><select id="recipe-category" name="category" required></select></div><div><label for="recipe-minutes">Minutes</label><input id="recipe-minutes" name="minutes" type="number" min="1" max="1440" step="1" value="20" required></div><div><label for="recipe-servings">Servings</label><input id="recipe-servings" name="servings" type="number" min="1" max="100" step="1" value="2" required></div></div>

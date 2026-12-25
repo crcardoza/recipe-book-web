@@ -2,6 +2,10 @@
 
 **[Try Gather live ↗](https://recipes.carlosrcardoza.uk/)** · [View portfolio](https://carlosrcardoza.uk/)
 
+Select **Español** to browse the sample recipes in Spanish. Search for **albahaca** or **basil** in either language.
+
+Elige **English** para volver al inglés. Tus recetas y cambios se conservan tal como los escribiste.
+
 Organize recipes, search ingredients and export your collection with HTML, CSS and JavaScript.
 
 Search for **basil**, select the heart on **Roasted tomato pasta**, then clear the search and select **Favorites**. Your changes stay in this browser.

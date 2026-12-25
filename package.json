@@ -8,6 +8,6 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "check": "node --check server.mjs && node --check src/core.js && node --check src/storage.js && node --check src/seed.js && node --check src/app.js"
+    "check": "node --check server.mjs && node --check src/core.js && node --check src/storage.js && node --check src/seed.js && node --check src/language.js && node --check src/app.js"
   }
 }
