@@ -306,3 +306,156 @@ window.addEventListener('languagechangeapp', () => {
   if (lastNotice) showNotice(...lastNotice);
   render();
 });
+
+/* Bilingual form controls */
+;(() => {
+'use strict';
+const tr=(en,es)=>document.documentElement.lang.startsWith('es')?es:en;
+function node(tag,cls='',text=''){
+  const result=document.createElement(tag);
+  result.className=cls;
+  result.textContent=text;
+  return result;
+}
+function commit(field,value){
+  if(field.value===value)return;
+  field.value=value;
+  for(const type of ['input','change'])field.dispatchEvent(new Event(type,{bubbles:true}));
+}
+// Keep form values on the original control. A top-layer list also works inside the recipe dialog.
+if (HTMLElement.prototype.showPopover) {
+  const suggestions=document.querySelector('input[list="targets"]');
+  const targets=suggestions?.list;
+  if(targets){
+    suggestions.removeAttribute('list');
+    suggestions.setAttribute('role','combobox');
+    suggestions.setAttribute('aria-autocomplete','list');
+    suggestions.setAttribute('aria-expanded','false');
+    suggestions.autocomplete='off';
+  }
+  const menu=node('div','cc-options');
+  menu.id='cc-options';
+  menu.popover='manual';
+  menu.setAttribute('role','listbox');
+  let field,active=-1,letters='',reset;
+  const isField=el=>el.matches('select:not([multiple]):enabled')||el===suggestions;
+  function dismiss(){
+    if(!field)return;
+    menu.hidePopover();menu.remove();
+    field.setAttribute('aria-expanded','false');
+    field.removeAttribute('aria-controls');
+    field.removeAttribute('aria-activedescendant');
+    field=null;active=-1;letters='';
+    clearTimeout(reset);
+  }
+  function highlight(index){
+    const items=menu.children;
+    if(index<0||index>=items.length)return;
+    items[active]?.classList.remove('cc-active');
+    active=index;
+    const item=items[index];
+    item.classList.add('cc-active');
+    if(item.offsetTop<menu.scrollTop)menu.scrollTop=item.offsetTop;
+    if(item.offsetTop+item.offsetHeight>menu.scrollTop+menu.clientHeight)
+      menu.scrollTop=item.offsetTop+item.offsetHeight-menu.clientHeight;
+    field.setAttribute('aria-activedescendant',item.id);
+  }
+  function choose(item){
+    const source=field;
+    dismiss();
+    source.focus({preventScroll:true});
+    commit(source,item.dataset.value);
+    if(!source.isConnected)document.getElementById(source.id)?.focus({preventScroll:true});
+  }
+  function place(){
+    const r=field.getBoundingClientRect();
+    const width=Math.min(innerWidth-24,Math.max(r.width,215));
+    const above=r.top-16,below=innerHeight-r.bottom-16;
+    const space=Math.max(above,below);
+    menu.style.width=width+'px';
+    menu.style.maxHeight=Math.min(380,Math.max(120,space))+'px';
+    menu.style.left=Math.max(12,Math.min(innerWidth-width-12,r.left))+'px';
+    const h=menu.offsetHeight;
+    const y=h<=below||below>=above?r.bottom+6:r.top-6-h;
+    menu.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px';
+  }
+  function options(el,filter=false){
+    const data=el===suggestions?targets:el;
+    const list=Array.from(data.options).filter(o=>!o.disabled&&!o.hidden&&(!filter||o.value.toLowerCase().includes(el.value.toLowerCase())));
+    if(!list.length){dismiss();return}
+    if(field!==el){
+      dismiss();field=el;
+      (el.closest('dialog')||document.body).append(menu);
+    }
+    menu.setAttribute('aria-label',el.getAttribute('aria-label')||el.labels?.[0]?.firstChild?.textContent?.trim()||tr('Options','Opciones'));
+    menu.replaceChildren();
+    active=-1;
+    list.forEach((o,i)=>{
+      const item=node('div','cc-option',o.label||o.value);
+      item.id='cc-option-'+i;
+      item.dataset.value=o.value;
+      item.setAttribute('role','option');
+      item.setAttribute('aria-selected',o.value===el.value);
+      item.onclick=()=>choose(item);
+      menu.append(item);
+    });
+    el.setAttribute('aria-expanded','true');
+    el.setAttribute('aria-controls',menu.id);
+    if(!menu.matches(':popover-open'))menu.showPopover();
+    place();
+    highlight(Math.max(0,list.findIndex(o=>o.value===el.value)));
+  }
+  function keyboard(e) {
+    const el=e.target;
+    if(!isField(el))return;
+    if(field!==el){
+      if(['ArrowDown','ArrowUp','F4'].includes(e.key)||(el!==suggestions&&['Enter',' '].includes(e.key))){
+        e.preventDefault();options(el);
+      }
+      return;
+    }
+    if(e.key==='Tab'){dismiss();return}
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss();return}
+    if(e.key==='Enter'||(e.key===' '&&el!==suggestions)){
+      e.preventDefault();choose(menu.children[active]);return;
+    }
+    const last=menu.children.length-1;
+    const moves={ArrowDown:Math.min(last,active+1),ArrowUp:Math.max(0,active-1),Home:0,End:last};
+    if(Object.hasOwn(moves,e.key)&&(el!==suggestions||e.key.startsWith('Arrow'))){
+      e.preventDefault();highlight(moves[e.key]);return;
+    }
+    if(el===suggestions||e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;
+    e.preventDefault();
+    letters+=e.key.toLocaleLowerCase();
+    clearTimeout(reset);reset=setTimeout(()=>letters='',700);
+    highlight(Array.from(menu.children).findIndex(item=>item.textContent.toLocaleLowerCase().startsWith(letters)));
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(field&&field!==e.target&&!menu.contains(e.target))dismiss();
+  },true);
+  document.addEventListener('mousedown',e=>{
+    if(menu.contains(e.target)){e.preventDefault();return}
+    if(e.target.matches('select:enabled:not([multiple])')){
+      e.preventDefault();e.target.focus({preventScroll:true});
+    }
+  },true);
+  document.addEventListener('click',e=>{
+    const el=e.target;
+    if(!isField(el))return;
+    if(el!==suggestions)e.preventDefault();
+    if(field===el)dismiss();else options(el);
+  },true);
+  document.addEventListener('keydown',keyboard,true);
+  document.addEventListener('focusin',e=>{if(field&&e.target!==field)dismiss()});
+  suggestions?.addEventListener('input',e=>{if(e.isTrusted)options(suggestions,true)});
+  document.addEventListener('scroll',e=>{
+    if(!field||menu.contains(e.target))return;
+    const r=field.getBoundingClientRect();
+    if(!field.isConnected||r.bottom<=0||r.top>=innerHeight)dismiss();
+    else place();
+  },true);
+  window.addEventListener('resize',dismiss);
+  document.documentElement.classList.add('cc-menus');
+}
+
+})();
