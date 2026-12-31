@@ -2,6 +2,7 @@
 // keeping visitor input, URLs and saved data out of the dictionary.
 (() => {
   const translations = {
+    "Portfolio": "Portafolio",
     "200 g pasta\n1 lemon\n2 tbsp olive oil": "200 g de pasta\n1 limón\n2 cucharadas de aceite de oliva",
     "Bring a pot of water to a boil.\nCook the pasta until tender.": "Hierve agua en una olla.\nCuece la pasta hasta que esté tierna.",
     "A personal recipe organizer with favorites, search, and portable backups.": "Un recetario personal con favoritos, búsquedas y copias de seguridad.",

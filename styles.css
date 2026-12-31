@@ -16,6 +16,21 @@ select,input:is([type=date],[type=datetime-local],[type=month]){min-height:44px;
 select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--control-ink);outline-offset:3px}
 input::-webkit-calendar-picker-indicator{background-color:color-mix(in srgb,var(--control-ink) 12%,white);padding:5px;border-radius:7px;cursor:pointer}
 
+
+.return-home{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;white-space:nowrap;letter-spacing:normal;font:600 14px/1.2 system-ui,sans-serif;text-transform:none;text-decoration:none;color:#49613d}
+.return-home span{font:500 19px/1 system-ui,sans-serif}
+.return-home:hover{text-decoration:underline;text-underline-offset:4px}
+.return-home:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:7px}
+@media(max-width:500px){
+  .site-header .return-home{font-size:12px;gap:3px;margin-left:auto}
+  .site-header button.lang-toggle{font-size:12px;padding:7px 9px}
+  .site-header button.lang-toggle svg{display:none}
+}
+
+@media(max-width:580px){.site-header .source-link{display:none}}
+@media(max-width:395px){.site-header .brand{font-size:24px;gap:4px}.site-header .brand-mark{width:30px;height:30px;font-size:20px}}
+@media(max-width:350px){.site-header.wrap{width:calc(100% - 20px)}}
+
 /* Bilingual form controls */
 :root{--cc:#884522;--cc-soft:color-mix(in srgb,var(--cc) 10%,white)}
 .cc-menus :is(select:not([multiple]),input[role=combobox]){
