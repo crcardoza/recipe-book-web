@@ -17,15 +17,7 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{ou
 input::-webkit-calendar-picker-indicator{background-color:color-mix(in srgb,var(--control-ink) 12%,white);padding:5px;border-radius:7px;cursor:pointer}
 
 
-.return-home{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;white-space:nowrap;letter-spacing:normal;font:600 14px/1.2 system-ui,sans-serif;text-transform:none;text-decoration:none;color:#49613d}
-.return-home span{font:500 19px/1 system-ui,sans-serif}
-.return-home:hover{text-decoration:underline;text-underline-offset:4px}
-.return-home:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:7px}
-@media(max-width:500px){
-  .site-header .return-home{font-size:12px;gap:3px;margin-left:auto}
-  .site-header button.lang-toggle{font-size:12px;padding:7px 9px}
-  .site-header button.lang-toggle svg{display:none}
-}
+
 
 @media(max-width:580px){.site-header .source-link{display:none}}
 @media(max-width:395px){.site-header .brand{font-size:24px;gap:4px}.site-header .brand-mark{width:30px;height:30px;font-size:20px}}
@@ -61,3 +53,29 @@ input::-webkit-calendar-picker-indicator{background-color:color-mix(in srgb,var(
   #recipe-dialog .dialog-heading>div{grid-column:1/-1}
   #recipe-dialog .dialog-heading .lang-toggle{margin:0;justify-self:start}
 }
+
+/* Portfolio navigation */
+@media screen {
+  html{--portfolio-height:calc(56px + env(safe-area-inset-top,0px));padding-top:var(--portfolio-height);scroll-padding-top:calc(var(--portfolio-height) + 10px)}
+  body .portfolio-bar{box-sizing:border-box;position:fixed;inset:0 0 auto;z-index:950;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    height:var(--portfolio-height);padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+    background:#102a36;color:#f7fcff;box-shadow:0 1px 0 #ffffff25,0 2px 10px #05182017}
+  body .portfolio-bar :is(a.return-home,button){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:8px;
+    width:auto;min-width:0;min-height:44px;height:44px;margin:0;padding:0 13px;cursor:pointer;white-space:nowrap;
+    font:600 14px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;color:#fff;
+    border-radius:12px;border:1px solid #76919c;background:transparent;box-shadow:none;touch-action:manipulation}
+  body .portfolio-bar a.return-home{background:#e4faf4;color:#103831;border-color:transparent}
+  body .portfolio-bar :is(a,button) svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  body .portfolio-bar :is(a,button) span{font:inherit;letter-spacing:inherit;color:inherit}
+  html:lang(es) .portfolio-bar .return-home [lang=en],html:not(:lang(es)) .portfolio-bar .return-home [lang=es]{display:none}
+  body .portfolio-bar :is(a,button):focus-visible{outline:3px solid #ffcf67;outline-offset:2px}
+  body .portfolio-bar a.return-home:hover{background:#b9f3e1}
+  body .portfolio-bar button:hover{background:#274959;filter:none}
+  @media(max-width:440px){
+    body .portfolio-bar{padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}
+    body .portfolio-bar :is(a.return-home,button){font-size:13px;padding:0 10px;gap:6px}
+  }
+  @media(max-width:330px){body .portfolio-bar button svg{display:none}}
+}
+@media print{.portfolio-bar{display:none!important}}
+.skip-link:focus{z-index:960;position:fixed}.site-header .source-link{margin-left:auto}
